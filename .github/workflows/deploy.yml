@@ -20,18 +20,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to exact commits, so a changed release cannot alter what builds the site.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
       # postinstall copies the MediaPipe runtime and downloads the hand model into public/mediapipe
       - run: npm ci
+      # The site has no fallback to other servers, so stop here if the hand-tracking files are
+      # missing or the downloaded model is not the exact file Holo Lab was tested with.
+      - run: node scripts/fetch-assets.mjs --strict
       - run: npm test
       # `build` type-checks first. Because this runs on GitHub, library models that are not
       # marked as free to share are left out of the published site (see scripts/publicLibrary.ts).
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
 
@@ -43,4 +49,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

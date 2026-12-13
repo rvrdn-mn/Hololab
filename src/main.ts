@@ -12,6 +12,7 @@ import { VIEW } from './config';
 import { buildCameraSource, openCameraPicker } from './core/cameraPicker';
 import { Controls } from './core/controls';
 import { Hud } from './core/hud';
+import { refuseForeignFrame } from './core/framing';
 import { RelayLink } from './core/relayLink';
 import { store } from './core/store';
 import { DesktopDisplay } from './display/desktop';
@@ -292,6 +293,22 @@ async function main(): Promise<void> {
     };
   }
 
+  // Privacy: the camera is off whenever Holo Lab is not on screen (another tab, minimised).
+  if (view === 'desktop') {
+    document.addEventListener('visibilitychange', () => {
+      const cam = app.source;
+      if (!(cam instanceof WebcamHandSource)) return;
+      if (document.hidden) cam.pause();
+      else
+        void cam.resume().then(() => {
+          if (hud.pipShown && app.source === cam) {
+            hud.togglePip([]);
+            hud.togglePip(cam.previews());
+          }
+        });
+    });
+  }
+
   const error = await starting;
   // The corner camera view is on by default so you can see what the tracker sees (C hides it).
   if (!error && view === 'desktop') hud.togglePip(app.source?.previews?.() ?? []);
@@ -304,4 +321,5 @@ async function main(): Promise<void> {
   }
 }
 
-void main();
+// Never start (or ask for the camera) inside another website's frame.
+if (!refuseForeignFrame()) void main();

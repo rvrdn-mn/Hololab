@@ -230,7 +230,17 @@ your copy of the library.
 - **Voice commands are optional.** They use the browser's built-in speech recognition. In Chrome
   and Edge this sends the audio to the browser maker's speech service (Google or Microsoft),
   but only while you hold **V** or have always-listening switched on.
-- The hand-tracking files and fonts are served by the site itself.
+- **The camera turns off when you leave.** Switch to another tab or minimise the window and the
+  camera is switched off (its light goes out); it comes back when you return.
+- **Nothing is loaded from, or sent to, other websites.** The hand-tracking files, fonts and
+  models are served by the site itself, and the published pages carry a security policy that
+  blocks any other address, so neither a bug nor an imported file can send anything elsewhere.
+- **Holo Lab will not run inside another website's frame**, so no other page can trick you into
+  clicking its buttons or allowing the camera for it.
+- **Files you open in the Studio stay in your browser.** A Studio link can only open files from
+  this site, never from somewhere else.
+
+Found a security or privacy problem? See [SECURITY.md](SECURITY.md).
 
 ## Run it on your own computer
 

@@ -14,6 +14,7 @@ import { solveExplode } from './solver';
 import { absorbSmall, mergeGeometry, splitLoose } from './split';
 import { kindOf, makePart, MAX_PARTS, MAX_TRIANGLES, slug, triangleCount, type StudioModel, type StudioPart, type Vec3 } from './types';
 import { Viewer } from './viewer';
+import { refuseForeignFrame } from '../core/framing';
 
 const LICENCES = ['Self-made', 'CC0 (public domain)', 'CC BY', 'CC BY-SA', 'CC BY-NC', 'Free to use (see source)', 'Private use only', 'Unknown'];
 const PRIVATE = new Set(['Private use only', 'Unknown']);
@@ -25,6 +26,9 @@ const AXES: { label: string; v: Vec3 }[] = [
   { label: '+Z', v: [0, 0, 1] },
   { label: '−Z', v: [0, 0, -1] },
 ];
+
+// Inside another website's frame the Studio does not start (the claude.ai host is the one exception).
+if (!hosted && refuseForeignFrame()) throw new Error('Holo Lab Studio does not run inside another website');
 
 const app = document.getElementById('studio') as HTMLElement;
 app.innerHTML = `
@@ -897,12 +901,30 @@ window.addEventListener('keydown', (e) => {
     refresh();
   },
 };
-const openParam = new URLSearchParams(location.search).get('open');
+/**
+ * ?open= may only name a file on this same site (library/x/model.glb). A link must never make the
+ * Studio fetch a file from another website: that would tell that site who opened the link.
+ */
+function sameSiteFile(raw: string | null): string | null {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw, location.href);
+    return url.origin === location.origin && (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+const askedToOpen = new URLSearchParams(location.search).get('open');
+const openParam = sameSiteFile(askedToOpen);
+if (askedToOpen && !openParam) toast('That link points to a file on another website, so it was not opened.', 'warn');
 // With nothing to open, start on the library shelf so there is something to pick straight away.
 if (!openParam) void loadShelf().then((n) => n && !model && showShelf(true));
 if (openParam) {
   void fetch(openParam)
-    .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`Could not load ${openParam}`))))
-    .then((b) => open([new File([b], openParam.split('/').pop() ?? 'model.glb')]))
+    .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('Could not load that model.'))))
+    .then((b) => {
+      const name = decodeURIComponent(new URL(openParam).pathname.split('/').pop() || 'model.glb');
+      return open([new File([b], name)]);
+    })
     .catch((err: unknown) => toast(err instanceof Error ? err.message : 'Could not load that model.', 'warn'));
 }

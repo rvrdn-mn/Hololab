@@ -178,6 +178,8 @@ export class WebcamHandSource implements HandSource {
   private lastError = '';
   private switching = false;
   private reconnecting = false;
+  /** The page is hidden, so the camera is switched off (see pause). */
+  private paused = false;
   /** A camera id that just failed to open, so start-up does not try it twice in a row. */
   private failedId: string | null = null;
 
@@ -219,7 +221,42 @@ export class WebcamHandSource implements HandSource {
   private lost(): boolean {
     const track = (this.video?.srcObject as MediaStream | null)?.getVideoTracks()[0];
     // "muted": another app (Zoom, FaceTime) has taken the camera; the picture is frozen until it comes back.
-    return this.reconnecting || track?.readyState === 'ended' || track?.muted === true;
+    return this.paused || this.reconnecting || track?.readyState === 'ended' || track?.muted === true;
+  }
+
+  /**
+   * Privacy: while the page is hidden (another tab, minimised window) nobody can use the hand
+   * tracking, so the camera is switched off and its light goes out. resume() opens it again.
+   */
+  pause(): void {
+    if (this.paused || this.stage !== 'running') return;
+    this.paused = true;
+    this.stopLoop?.();
+    this.stopLoop = null;
+    closeCamera(this.video);
+    this.video = null;
+    this.frame = { t: performance.now(), hands: [] };
+  }
+
+  /** The page is visible again: open the camera that pause() closed. */
+  async resume(): Promise<void> {
+    if (!this.paused) return;
+    this.paused = false;
+    if (this.stage !== 'running' || this.reconnecting) return;
+    try {
+      const video = await this.openStartCamera();
+      if (this.stage !== 'running' || this.paused || this.video) {
+        closeCamera(video);
+        return;
+      }
+      this.video = video;
+      this.filters.left.reset();
+      this.filters.right.reset();
+      this.sides = newSideMemory();
+      this.watch(video);
+    } catch {
+      void this.reconnect(); // keeps trying every two seconds, as after an unplugged camera
+    }
   }
 
   /**
@@ -234,12 +271,12 @@ export class WebcamHandSource implements HandSource {
     this.stopLoop = null;
     closeCamera(this.video);
     this.video = null;
-    while (this.stage === 'running') {
+    while (this.stage === 'running' && !this.paused) {
       await new Promise((r) => setTimeout(r, 2000));
-      if (this.stage !== 'running') break;
+      if (this.stage !== 'running' || this.paused) break;
       try {
         const video = await this.openStartCamera();
-        if (this.stage !== 'running') {
+        if (this.stage !== 'running' || this.paused) {
           closeCamera(video);
           break;
         }
@@ -356,6 +393,7 @@ export class WebcamHandSource implements HandSource {
     this.landmarker = null;
     this.frame = null;
     this.stage = 'idle';
+    this.paused = false;
   }
 
   info(): SourceInfo {

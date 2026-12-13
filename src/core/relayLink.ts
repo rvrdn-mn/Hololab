@@ -13,8 +13,10 @@ export type RelayMessage =
 const MIN_FRAME_GAP_MS = 1000 / 61;
 
 export function relayUrl(room = 'lab'): string {
-  const override = new URLSearchParams(location.search).get('relay');
-  if (override && override !== 'off') return `${override}${override.includes('?') ? '&' : '?'}room=${room}`;
+  // A relay somewhere else (?relay=ws://host:8787/relay) is only for the development server:
+  // on the public site a link must never be able to send someone's hand data to another address.
+  const override = import.meta.env.DEV ? new URLSearchParams(location.search).get('relay') : null;
+  if (override && /^wss?:\/\//i.test(override)) return `${override}${override.includes('?') ? '&' : '?'}room=${room}`;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   const base = location.pathname.replace(/[^/]*$/, '');
   return `${proto}//${location.host}${base}relay?room=${room}`;

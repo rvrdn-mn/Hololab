@@ -189,8 +189,9 @@ export class Hud {
     this.help.innerHTML =
       `<button class="close" title="Close (Esc)">×</button><h2>START HERE</h2>${basicsHtml()}<div class="cols">${cols}</div>` +
       `<p class="more">Every model, including the library, is under <b>MODELS</b> (key 4). To add your own, open the <a href="./studio.html">Model Studio</a>.</p>` +
-      `<div class="about"><h2>ABOUT</h2><p>Holo Lab ${VERSION}. Your camera picture is processed on this computer and never leaves it. ` +
-      `Voice commands (Chrome only) use Google's speech service while you hold V.</p>` +
+      `<div class="about"><h2>ABOUT</h2><p>Holo Lab ${VERSION}. Your camera picture is processed on this computer and never leaves it, ` +
+      `and the camera switches off whenever you leave this tab. Voice commands (Chrome only) use Google's speech service, ` +
+      `only while you hold V or have always-listening on.</p>` +
       `<p>Built with three.js (MIT), MediaPipe Hands (Apache 2.0) and JetBrains Mono (OFL). Studio lighting from Poly Haven (CC0). ` +
       `Library models are made in code for Holo Lab.</p></div>`;
     this.help.querySelector('.close')?.addEventListener('click', () => this.toggleHelp(false));

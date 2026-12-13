@@ -1,5 +1,6 @@
-// Creates MediaPipe HandLandmarker instances. Assets are served locally from
-// /mediapipe (copied by `npm run setup`) with a network fallback.
+// Creates MediaPipe HandLandmarker instances. Assets are served from this site's own
+// /mediapipe folder (copied by `npm run setup`). Only the development server may fall back to
+// the public copies on the web: the published site never asks another server for anything.
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 
 const BASE = import.meta.env.BASE_URL;
@@ -31,10 +32,11 @@ export interface LandmarkerHandle {
 
 /** Create a hand landmarker. Tries the GPU delegate first unless `cpuOnly`, then the CPU. */
 export async function createLandmarker(numHands = 2, cpuOnly = false): Promise<LandmarkerHandle> {
+  const fallback = import.meta.env.DEV;
   filesetPromise ??= exists(`${LOCAL_WASM}/vision_wasm_internal.wasm`).then((ok) =>
-    FilesetResolver.forVisionTasks(ok ? LOCAL_WASM : CDN_WASM),
+    FilesetResolver.forVisionTasks(ok || !fallback ? LOCAL_WASM : CDN_WASM),
   );
-  modelUrl ??= exists(LOCAL_MODEL).then((ok) => (ok ? LOCAL_MODEL : CDN_MODEL));
+  modelUrl ??= exists(LOCAL_MODEL).then((ok) => (ok || !fallback ? LOCAL_MODEL : CDN_MODEL));
   const [fileset, modelAssetPath] = await Promise.all([filesetPromise, modelUrl]);
   const make = async (delegate: Delegate): Promise<LandmarkerHandle> => ({
     delegate,

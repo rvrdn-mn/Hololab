@@ -56,9 +56,13 @@ export async function openCameraPicker(app: App): Promise<void> {
   const config: StereoConfig = loadStereoConfig() ?? { deviceA: store.get('cameraA') ?? '', deviceB: '', rig: { ...DEFAULT_RIG } };
   let calib = await loadCalib();
 
+  // Camera names come from the device (a USB camera can call itself anything): never read them as HTML.
+  const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const options = (selected: string, none?: string) =>
     (none ? `<option value="">${none}</option>` : '') +
-    cams.map((c, i) => `<option value="${c.deviceId}" ${c.deviceId === selected ? 'selected' : ''}>${c.label || `Camera ${i + 1}`}</option>`).join('');
+    cams
+      .map((c, i) => `<option value="${esc(c.deviceId)}" ${c.deviceId === selected ? 'selected' : ''}>${esc(c.label || `Camera ${i + 1}`)}</option>`)
+      .join('');
   const calibText = () =>
     calib ? `calib.json loaded · RMS ${calib.rms.toFixed(3)} px · ${calib.imageSize.join('×')}` : 'No calib.json yet — run tools/calibrate.py (see README) or load one below';
 
