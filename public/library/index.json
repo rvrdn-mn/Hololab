@@ -1,0 +1,105 @@
+{
+  "format": "hololab-library/1",
+  "models": [
+    {
+      "id": "ball-bearing",
+      "name": "Ball bearing",
+      "parts": 13,
+      "triangles": 6976,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "ball-bearing/thumb.jpg"
+    },
+    {
+      "id": "camera-lens",
+      "name": "Camera lens (50 mm prime)",
+      "parts": 20,
+      "triangles": 17000,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "camera-lens/thumb.jpg"
+    },
+    {
+      "id": "click-pen",
+      "name": "Click pen",
+      "parts": 9,
+      "triangles": 11616,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "click-pen/thumb.jpg"
+    },
+    {
+      "id": "dc-motor",
+      "name": "DC motor",
+      "parts": 16,
+      "triangles": 5824,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "dc-motor/thumb.jpg"
+    },
+    {
+      "id": "disc-brake",
+      "name": "Disc brake",
+      "parts": 14,
+      "triangles": 6004,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "disc-brake/thumb.jpg"
+    },
+    {
+      "id": "hard-drive",
+      "name": "Hard disk drive",
+      "parts": 17,
+      "triangles": 3076,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "hard-drive/thumb.jpg"
+    },
+    {
+      "id": "loudspeaker",
+      "name": "Loudspeaker driver",
+      "parts": 10,
+      "triangles": 11400,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "loudspeaker/thumb.jpg"
+    },
+    {
+      "id": "keyboard-switch",
+      "name": "Mechanical keyboard switch",
+      "parts": 9,
+      "triangles": 5420,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "keyboard-switch/thumb.jpg"
+    },
+    {
+      "id": "planetary-gearbox",
+      "name": "Planetary gearbox",
+      "parts": 19,
+      "triangles": 5652,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "planetary-gearbox/thumb.jpg"
+    },
+    {
+      "id": "turbofan",
+      "name": "Turbofan engine",
+      "parts": 14,
+      "triangles": 14144,
+      "licence": "Self-made",
+      "publishable": true,
+      "updated": "2026-12-04",
+      "thumb": "turbofan/thumb.jpg"
+    }
+  ]
+}

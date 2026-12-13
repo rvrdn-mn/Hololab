@@ -1,0 +1,16 @@
+node_modules
+dist
+certs
+calib.json
+*.local
+.DS_Store
+public/mediapipe
+tools/captures
+__pycache__
+dist-file
+tests/shots
+_backup*
+_incoming
+*.tgz
+*.zip
+hololab-update*

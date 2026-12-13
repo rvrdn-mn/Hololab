@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05080D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <meta name="description" content="A holographic workshop in the browser: pull 3D models apart, inspect every part and draw in the air, using only your hands and a webcam." />
+    <meta property="og:title" content="Holo Lab" />
+    <meta property="og:description" content="Pull 3D models apart and draw in the air with your hands. Runs in Chrome with a webcam." />
+    <title>Holo Lab · holographic workshop</title>
+  </head>
+  <body>
+    <noscript style="color:#3fe0ff;font-family:monospace;display:block;padding:40px">Holo Lab needs JavaScript. Please turn it on, or open this page in Google Chrome.</noscript>
+    <canvas id="stage"></canvas>
+    <div id="hud"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

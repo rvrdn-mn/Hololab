@@ -1,0 +1,278 @@
+{
+  "format": "hololab-model/1",
+  "id": "hard-drive",
+  "name": "Hard disk drive",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.147,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "base-casting",
+      "name": "Base casting",
+      "kind": "base-casting",
+      "material": "Die-cast aluminium",
+      "does": "A rigid tub that holds the spindle and the actuator in exact relation to each other.",
+      "connects": "Everything mounts into it; the cover seals it.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "spindle-motor",
+      "name": "Spindle motor",
+      "kind": "spindle-motor",
+      "material": "Steel hub on a fluid-dynamic bearing",
+      "does": "Spins the platters at a constant speed, typically 5,400 or 7,200 turns a minute.",
+      "connects": "Pressed into the base; the platters stack on its hub.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 2
+    },
+    {
+      "mesh": "p003",
+      "id": "magnet-1",
+      "name": "Lower magnet",
+      "kind": "magnet",
+      "material": "Neodymium magnet on a steel plate",
+      "does": "Half of the strong fixed field that the voice coil pushes against.",
+      "connects": "Screwed to the base under the voice coil.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "platter-1",
+      "name": "Platter 1",
+      "kind": "platter",
+      "material": "Glass or aluminium disc with a magnetic coating",
+      "does": "Stores the data as billions of tiny magnetised regions on both faces.",
+      "connects": "Clamped on the spindle hub; a head flies just above each face.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 4,
+      "color": "#e2e5e9",
+      "metalness": 1,
+      "roughness": 0.05
+    },
+    {
+      "mesh": "p005",
+      "id": "platter-spacer",
+      "name": "Platter spacer",
+      "kind": "platter-spacer",
+      "material": "Aluminium",
+      "does": "Sets the gap between the platters so an arm can pass between them.",
+      "connects": "Stacked on the hub between the two platters.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "platter-2",
+      "name": "Platter 2",
+      "kind": "platter",
+      "material": "Glass or aluminium disc with a magnetic coating",
+      "does": "Stores the data as billions of tiny magnetised regions on both faces.",
+      "connects": "Clamped on the spindle hub; a head flies just above each face.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 6,
+      "color": "#e2e5e9",
+      "metalness": 1,
+      "roughness": 0.05
+    },
+    {
+      "mesh": "p007",
+      "id": "head-stack",
+      "name": "Head stack",
+      "kind": "head-stack",
+      "material": "Aluminium arms, steel suspensions, ceramic sliders, copper coil",
+      "does": "Swings the read/write heads across the platters. Each head flies a few nanometres above the surface on a cushion of air.",
+      "connects": "Turns on a pivot bearing in the base; its coil sits between the two magnets.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 7,
+      "color": "#b4b9be",
+      "metalness": 1,
+      "roughness": 0.3
+    },
+    {
+      "mesh": "p008",
+      "id": "platter-clamp",
+      "name": "Platter clamp",
+      "kind": "platter-clamp",
+      "material": "Stainless steel",
+      "does": "Presses the platter stack onto the hub so nothing can slip.",
+      "connects": "Screwed to the top of the spindle hub.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "magnet-2",
+      "name": "Upper magnet",
+      "kind": "magnet",
+      "material": "Neodymium magnet on a steel plate",
+      "does": "The other half of the fixed field. Current in the coil between the magnets swings the arms in milliseconds.",
+      "connects": "Sits on posts above the voice coil.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "top-cover",
+      "name": "Top cover",
+      "kind": "top-cover",
+      "material": "Stainless steel with a foam gasket",
+      "does": "Seals the drive. The air inside must stay cleaner than an operating theatre.",
+      "connects": "Screwed to the base around its edge.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "cover-screw-1",
+      "name": "Cover screw 1",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "cover-screw-2",
+      "name": "Cover screw 2",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "cover-screw-3",
+      "name": "Cover screw 3",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 13
+    },
+    {
+      "mesh": "p014",
+      "id": "cover-screw-4",
+      "name": "Cover screw 4",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 14
+    },
+    {
+      "mesh": "p015",
+      "id": "cover-screw-5",
+      "name": "Cover screw 5",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 15
+    },
+    {
+      "mesh": "p016",
+      "id": "cover-screw-6",
+      "name": "Cover screw 6",
+      "kind": "cover-screw",
+      "material": "Steel, Torx head",
+      "does": "Holds the cover down on its gasket.",
+      "connects": "Passes through the cover into the base wall.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 16
+    },
+    {
+      "mesh": "p017",
+      "id": "controller-board",
+      "name": "Controller board",
+      "kind": "controller-board",
+      "material": "FR-4 circuit board with controller, memory and motor-driver chips",
+      "does": "The drive’s computer. It turns requests from the PC into head movements and reads the faint signals back.",
+      "connects": "Screwed under the base; spring contacts reach the motor and the heads through the casting.",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "order": 17,
+      "color": "#1d5a33",
+      "metalness": 0.05,
+      "roughness": 0.45
+    }
+  ]
+}

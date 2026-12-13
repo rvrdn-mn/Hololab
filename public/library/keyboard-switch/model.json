@@ -1,0 +1,161 @@
+{
+  "format": "hololab-model/1",
+  "id": "keyboard-switch",
+  "name": "Mechanical keyboard switch",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.025,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "keycap",
+      "name": "Keycap",
+      "kind": "keycap",
+      "material": "PBT plastic, dye-sublimated legend",
+      "does": "The part your finger touches. Its shape and texture decide how the key feels.",
+      "connects": "Pushes onto the cross-shaped mount on top of the stem.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 1,
+      "color": "#e6e0cf",
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    {
+      "mesh": "p002",
+      "id": "housing-1",
+      "name": "Top housing",
+      "kind": "housing",
+      "material": "Polycarbonate",
+      "does": "Guides the stem straight up and down and stops it at the top of its travel.",
+      "connects": "Clips onto the bottom housing with four hooks; the stem slides through its opening.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 2,
+      "color": "#1b1b1d",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p003",
+      "id": "stem",
+      "name": "Stem",
+      "kind": "stem",
+      "material": "POM (acetal), self-lubricating",
+      "does": "The moving slider. Its two legs push the contact leaf aside to close the circuit, and the shape of those legs gives the switch its feel.",
+      "connects": "Rides in the housing guides; sits on the spring; carries the keycap.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 3,
+      "color": "#c8222b",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p004",
+      "id": "spring",
+      "name": "Spring",
+      "kind": "spring",
+      "material": "Stainless steel wire",
+      "does": "Returns the key after each press. Its stiffness sets how heavy the key feels.",
+      "connects": "Stands on the centre post of the bottom housing and presses up inside the stem.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "contact-1",
+      "name": "Moving contact leaf",
+      "kind": "contact",
+      "material": "Copper alloy, gold-plated contact point",
+      "does": "A springy leaf that is held away by the stem legs. When the key goes down it snaps onto the fixed contact.",
+      "connects": "Seated in the bottom housing; its pin is soldered to the circuit board.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "contact-2",
+      "name": "Fixed contact",
+      "kind": "contact",
+      "material": "Copper alloy, gold-plated contact point",
+      "does": "The other half of the electrical switch.",
+      "connects": "Seated in the bottom housing; its pin is soldered to the circuit board.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "housing-2",
+      "name": "Bottom housing",
+      "kind": "housing",
+      "material": "Nylon",
+      "does": "The body of the switch. It holds the contacts, the spring post and the pins that locate it on the board.",
+      "connects": "Snaps into the mounting plate; its centre pin sits in the circuit board.",
+      "order": 7,
+      "anchor": true,
+      "color": "#1b1b1d",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    {
+      "mesh": "p008",
+      "id": "mounting-plate",
+      "name": "Mounting plate",
+      "kind": "mounting-plate",
+      "material": "Anodised aluminium",
+      "does": "A stiff plate that holds every switch of the keyboard in line.",
+      "connects": "The switch clips into its square cut-out from above.",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "order": 8,
+      "color": "#202124",
+      "metalness": 0.7,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p009",
+      "id": "circuit-board",
+      "name": "Circuit board",
+      "kind": "circuit-board",
+      "material": "FR-4 glass epoxy with copper tracks",
+      "does": "Carries the signal from the two contacts to the keyboard’s controller.",
+      "connects": "The switch pins are soldered into its holes.",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "order": 9
+    }
+  ]
+}

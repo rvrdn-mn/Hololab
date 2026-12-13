@@ -1,0 +1,164 @@
+{
+  "format": "hololab-model/1",
+  "id": "click-pen",
+  "name": "Click pen",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.146,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "barrel-1",
+      "name": "Upper barrel",
+      "kind": "barrel",
+      "material": "ABS plastic",
+      "does": "The back half of the body. Ridges moulded inside it are the track the click mechanism runs in.",
+      "connects": "Screws onto the lower barrel; holds the cam and the plunger.",
+      "order": 1,
+      "anchor": true,
+      "color": "#1f3f8f",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p002",
+      "id": "ink-refill",
+      "name": "Ink refill",
+      "kind": "ink-refill",
+      "material": "Brass tip with a tungsten-carbide ball, plastic ink tube",
+      "does": "Holds the ink. The tiny ball in the tip rolls ink onto the paper.",
+      "connects": "Runs through the whole pen; the spring pushes it back and the cam pushes it forward.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 2,
+      "color": "#2a4fb5",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    {
+      "mesh": "p003",
+      "id": "barrel-2",
+      "name": "Lower barrel",
+      "kind": "barrel",
+      "material": "ABS plastic",
+      "does": "The front half of the body, where you hold the pen.",
+      "connects": "Screws into the upper barrel; the tip cone screws into its front.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 3,
+      "color": "#1f3f8f",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p004",
+      "id": "grip-sleeve",
+      "name": "Grip sleeve",
+      "kind": "grip-sleeve",
+      "material": "Soft rubber",
+      "does": "Gives the fingers something soft that does not slip.",
+      "connects": "Stretched over the lower barrel.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "return-spring",
+      "name": "Return spring",
+      "kind": "return-spring",
+      "material": "Stainless steel wire",
+      "does": "Pushes the refill back into the barrel when you click again.",
+      "connects": "Sits around the front of the refill, inside the tip cone.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "tip-cone",
+      "name": "Tip cone",
+      "kind": "tip-cone",
+      "material": "Chrome-plated brass",
+      "does": "Guides the refill tip and takes the knocks.",
+      "connects": "Screws into the front of the lower barrel.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "cam",
+      "name": "Cam",
+      "kind": "cam",
+      "material": "Acetal plastic",
+      "does": "The clever part. Each click turns it one step, so it rests alternately in a deep slot (tip in) and a shallow slot (tip out).",
+      "connects": "Sits on the back of the refill and runs in the ridges inside the upper barrel.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 7,
+      "color": "#f2f0ea",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    {
+      "mesh": "p008",
+      "id": "plunger",
+      "name": "Plunger",
+      "kind": "plunger",
+      "material": "ABS plastic",
+      "does": "The button you click. Its angled teeth push the cam forward and twist it.",
+      "connects": "Slides in the back of the upper barrel and presses on the cam.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 8,
+      "color": "#1f3f8f",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p009",
+      "id": "clip",
+      "name": "Clip",
+      "kind": "clip",
+      "material": "Spring steel",
+      "does": "Holds the pen in a pocket.",
+      "connects": "Clipped to the top of the upper barrel.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 9,
+      "color": "#d9dce0",
+      "metalness": 1,
+      "roughness": 0.15
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "hololab",
+  "private": true,
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Holo Lab \u2014 a holographic workshop in the browser (hand tracking, explode views, 3D drawing).",
+  "scripts": {
+    "setup": "node scripts/fetch-assets.mjs",
+    "postinstall": "node scripts/fetch-assets.mjs --quiet",
+    "dev": "vite",
+    "dev:lan": "vite --host",
+    "relay": "tsx relay/server.ts",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "build:public": "HOLOLAB_PUBLIC=1 npm run build",
+    "library": "tsx scripts/build-library.ts",
+    "test:e2e": "node tests/app.e2e.mjs && node tests/models.e2e.mjs && node tests/studio.e2e.mjs && node tests/save.e2e.mjs && node tests/spread-rebuild.e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.2.2",
+    "occt-import-js": "^0.0.23",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.9.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0",
+    "ws": "^8.22.2"
+  }
+}

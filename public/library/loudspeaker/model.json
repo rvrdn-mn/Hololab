@@ -1,0 +1,176 @@
+{
+  "format": "hololab-model/1",
+  "id": "loudspeaker",
+  "name": "Loudspeaker driver",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.166,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "basket",
+      "name": "Basket",
+      "kind": "basket",
+      "material": "Stamped steel or cast aluminium",
+      "does": "The frame. It holds the heavy magnet rigidly behind the cone while staying open so air can move.",
+      "connects": "The magnet assembly bolts to its back; the surround and spider glue to its rims.",
+      "order": 1,
+      "anchor": true,
+      "color": "#1e1f21",
+      "metalness": 0.3,
+      "roughness": 0.55
+    },
+    {
+      "mesh": "p002",
+      "id": "top-plate",
+      "name": "Top plate",
+      "kind": "top-plate",
+      "material": "Low-carbon steel",
+      "does": "Guides the magnet’s field into a narrow ring-shaped gap, where the voice coil sits.",
+      "connects": "Sandwiched between the basket and the magnet.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 2,
+      "color": "#a9aeb3",
+      "metalness": 1,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p003",
+      "id": "magnet",
+      "name": "Magnet",
+      "kind": "magnet",
+      "material": "Ferrite ceramic",
+      "does": "Supplies the permanent magnetic field that the voice coil pushes against.",
+      "connects": "Glued between the top plate and the back plate.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "back-plate-and-pole-piece",
+      "name": "Back plate and pole piece",
+      "kind": "back-plate-and-pole-piece",
+      "material": "Low-carbon steel",
+      "does": "Carries the field from the back of the magnet up the centre pole to the gap. The hole lets air escape from behind the dust cap.",
+      "connects": "Glued to the back of the magnet; the pole stands inside the voice coil.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 4,
+      "color": "#a9aeb3",
+      "metalness": 1,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p005",
+      "id": "voice-coil",
+      "name": "Voice coil",
+      "kind": "voice-coil",
+      "material": "Copper wire on a Kapton former",
+      "does": "The motor. The music signal flows through it, and the field in the gap pushes it in and out in step with the sound.",
+      "connects": "Hangs in the magnetic gap; glued to the neck of the cone.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "spider",
+      "name": "Spider",
+      "kind": "spider",
+      "material": "Resin-treated woven cloth",
+      "does": "A corrugated spring that keeps the voice coil centred in the gap and pulls it back to rest.",
+      "connects": "Glued to the voice coil former and to the inner rim of the basket.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 6,
+      "color": "#d3b066",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    {
+      "mesh": "p007",
+      "id": "cone",
+      "name": "Cone",
+      "kind": "cone",
+      "material": "Treated paper pulp",
+      "does": "The piston that moves the air. It has to be light so it can follow the signal, and stiff so it does not bend.",
+      "connects": "Glued to the voice coil at its neck and to the surround at its edge.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "dust-cap",
+      "name": "Dust cap",
+      "kind": "dust-cap",
+      "material": "Treated paper or fabric",
+      "does": "Keeps dust and grit out of the magnetic gap and stiffens the centre of the cone.",
+      "connects": "Glued to the cone over the voice coil.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 8,
+      "color": "#18181a",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    {
+      "mesh": "p009",
+      "id": "surround",
+      "name": "Surround",
+      "kind": "surround",
+      "material": "Butyl rubber",
+      "does": "A flexible hinge that lets the cone move in and out while sealing its edge.",
+      "connects": "Glued to the edge of the cone and to the front rim of the basket.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "trim-ring",
+      "name": "Trim ring",
+      "kind": "trim-ring",
+      "material": "Moulded plastic with a foam gasket",
+      "does": "Clamps the edge of the surround and seals the speaker against its cabinet.",
+      "connects": "Fixed over the surround on the front rim of the basket.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 10
+    }
+  ]
+}

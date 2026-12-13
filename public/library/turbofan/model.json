@@ -1,0 +1,227 @@
+{
+  "format": "hololab-model/1",
+  "id": "turbofan",
+  "name": "Turbofan engine",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.399,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "core-casing",
+      "name": "Core casing",
+      "kind": "core-casing",
+      "material": "Titanium and nickel alloy",
+      "does": "The pressure vessel of the engine core. Everything that compresses, burns and expands the air sits inside it.",
+      "connects": "Carries the compressor, combustor and turbine; the nacelle hangs around it.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "spinner",
+      "name": "Spinner",
+      "kind": "spinner",
+      "material": "Aluminium alloy",
+      "does": "Smooths the air into the fan root and sheds ice.",
+      "connects": "Bolted to the front of the fan hub.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 2
+    },
+    {
+      "mesh": "p003",
+      "id": "fan",
+      "name": "Fan",
+      "kind": "fan",
+      "material": "Titanium blades on a titanium disc",
+      "does": "Moves a huge mass of air. Most of it bypasses the core and gives the engine most of its thrust.",
+      "connects": "Driven by the low-pressure shaft; spins inside the fan case.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "outlet-guide-vanes",
+      "name": "Outlet guide vanes",
+      "kind": "outlet-guide-vanes",
+      "material": "Carbon-fibre composite",
+      "does": "Straighten the swirling air behind the fan and hold the fan case to the core.",
+      "connects": "Fixed between the core casing and the fan case.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "low-pressure-compressor",
+      "name": "Low-pressure compressor",
+      "kind": "low-pressure-compressor",
+      "material": "Titanium alloy",
+      "does": "The first squeeze: raises the pressure of the air entering the core.",
+      "connects": "Turns with the fan on the low-pressure shaft.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "high-pressure-compressor",
+      "name": "High-pressure compressor",
+      "kind": "high-pressure-compressor",
+      "material": "Titanium front stages, nickel alloy rear stages",
+      "does": "Squeezes the air to dozens of times atmospheric pressure, heating it by compression alone.",
+      "connects": "Driven by the high-pressure turbine through its own hollow shaft.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "combustor",
+      "name": "Combustor",
+      "kind": "combustor",
+      "material": "Nickel superalloy with ceramic coating",
+      "does": "Fuel is sprayed in and burned continuously, raising the gas temperature beyond the melting point of the metal around it.",
+      "connects": "Sits between the compressor and the turbine; cooled by air bled through thousands of small holes.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "high-pressure-turbine",
+      "name": "High-pressure turbine",
+      "kind": "high-pressure-turbine",
+      "material": "Single-crystal nickel superalloy",
+      "does": "Takes energy from the hottest gas to drive the high-pressure compressor.",
+      "connects": "On the high-pressure shaft, directly behind the combustor.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "low-pressure-turbine",
+      "name": "Low-pressure turbine",
+      "kind": "low-pressure-turbine",
+      "material": "Nickel alloy",
+      "does": "Takes what energy is left in the gas and uses it to drive the fan at the front.",
+      "connects": "On the low-pressure shaft, which runs forward through the centre of the engine.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "low-pressure-shaft",
+      "name": "Low-pressure shaft",
+      "kind": "low-pressure-shaft",
+      "material": "High-strength steel",
+      "does": "Joins the low-pressure turbine at the back to the fan at the front.",
+      "connects": "Runs inside the hollow high-pressure shaft from the turbine to the fan.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "exhaust-nozzle",
+      "name": "Exhaust nozzle",
+      "kind": "exhaust-nozzle",
+      "material": "Titanium alloy",
+      "does": "Speeds the core gas up one last time as it leaves, adding thrust.",
+      "connects": "Bolted to the back of the core casing.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "tail-cone",
+      "name": "Tail cone",
+      "kind": "tail-cone",
+      "material": "Titanium alloy",
+      "does": "Shapes the exhaust stream so it leaves smoothly.",
+      "connects": "Fixed behind the low-pressure turbine, inside the nozzle.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "nacelle-cowl-1",
+      "name": "Upper nacelle cowl",
+      "kind": "nacelle-cowl",
+      "material": "Carbon-fibre composite",
+      "does": "The outer skin: forms the inlet lip, contains the fan and opens for maintenance.",
+      "connects": "Hinged at the pylon; latches to the lower cowl around the fan case.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 13,
+      "color": "#eef0f2",
+      "metalness": 0.1,
+      "roughness": 0.35
+    },
+    {
+      "mesh": "p014",
+      "id": "nacelle-cowl-2",
+      "name": "Lower nacelle cowl",
+      "kind": "nacelle-cowl",
+      "material": "Carbon-fibre composite",
+      "does": "The lower half of the outer skin.",
+      "connects": "Latches to the upper cowl along both sides.",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "order": 14,
+      "color": "#eef0f2",
+      "metalness": 0.1,
+      "roughness": 0.35
+    }
+  ]
+}

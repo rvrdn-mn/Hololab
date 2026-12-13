@@ -1,0 +1,227 @@
+{
+  "format": "hololab-model/1",
+  "id": "disc-brake",
+  "name": "Disc brake",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.297,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "hub-and-knuckle",
+      "name": "Hub and knuckle",
+      "kind": "hub-and-knuckle",
+      "material": "Forged steel hub, cast iron knuckle",
+      "does": "The wheel hub turns on its bearing; the knuckle is the fixed upright that everything else bolts to.",
+      "connects": "The disc slides over the wheel studs; the caliper bracket bolts to the knuckle.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "brake-disc",
+      "name": "Brake disc",
+      "kind": "brake-disc",
+      "material": "Grey cast iron",
+      "does": "Turns with the wheel. The pads squeeze it, and it turns the car’s motion into heat. The vanes between its two faces pump cooling air through.",
+      "connects": "Clamped between the hub and the wheel; runs through the caliper.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 2,
+      "color": "#8a8c8f",
+      "metalness": 1,
+      "roughness": 0.45
+    },
+    {
+      "mesh": "p003",
+      "id": "caliper-bracket",
+      "name": "Caliper bracket",
+      "kind": "caliper-bracket",
+      "material": "Ductile cast iron",
+      "does": "Carries the braking force. The pads push against its ends, so the caliper itself only has to squeeze.",
+      "connects": "Bolted to the knuckle; the pads sit between its arms and the caliper slides on pins in it.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "brake-pad-1",
+      "name": "Inner brake pad",
+      "kind": "brake-pad",
+      "material": "Friction compound on a steel backing plate",
+      "does": "Pushed straight onto the disc by the piston.",
+      "connects": "Slides in the bracket; the piston presses on its backing plate.",
+      "axis": [
+        -0.6,
+        0.8,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "brake-pad-2",
+      "name": "Outer brake pad",
+      "kind": "brake-pad",
+      "material": "Friction compound on a steel backing plate",
+      "does": "Pulled onto the other face of the disc as the caliper slides back.",
+      "connects": "Slides in the bracket; the caliper fingers press on its backing plate.",
+      "axis": [
+        0.6,
+        0.8,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "caliper-body",
+      "name": "Caliper body",
+      "kind": "caliper-body",
+      "material": "Cast iron or aluminium",
+      "does": "A sliding clamp. Fluid pressure pushes the piston one way and the body the other, so both pads grip with the same force.",
+      "connects": "Slides on the two guide pins; wraps over the disc and both pads.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 6,
+      "color": "#55575a",
+      "metalness": 0.9,
+      "roughness": 0.7
+    },
+    {
+      "mesh": "p007",
+      "id": "piston-seal",
+      "name": "Piston seal",
+      "kind": "piston-seal",
+      "material": "EPDM rubber",
+      "does": "Seals the fluid in. It also flexes and pulls the piston back a fraction when you release the pedal, which frees the pads.",
+      "connects": "Sits in a groove in the caliper bore, around the piston.",
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "piston",
+      "name": "Piston",
+      "kind": "piston",
+      "material": "Chrome-plated steel or phenolic resin",
+      "does": "Turns brake-fluid pressure into the force that clamps the pads.",
+      "connects": "Slides in the caliper bore through the seal; its open end presses on the inner pad.",
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "dust-boot",
+      "name": "Dust boot",
+      "kind": "dust-boot",
+      "material": "Rubber",
+      "does": "Keeps water and grit out of the bore.",
+      "connects": "Stretches between the caliper and the end of the piston.",
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "guide-pin-1",
+      "name": "Guide pin 1",
+      "kind": "guide-pin",
+      "material": "Hardened steel, greased",
+      "does": "Lets the caliper slide sideways so it centres itself over the disc as the pads wear.",
+      "connects": "Passes through the caliper ear into the bracket.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "guide-pin-2",
+      "name": "Guide pin 2",
+      "kind": "guide-pin",
+      "material": "Hardened steel, greased",
+      "does": "Lets the caliper slide sideways so it centres itself over the disc as the pads wear.",
+      "connects": "Passes through the caliper ear into the bracket.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "bracket-bolt-1",
+      "name": "Bracket bolt 1",
+      "kind": "bracket-bolt",
+      "material": "Grade 10.9 steel",
+      "does": "Holds the bracket, and through it the whole braking force, to the knuckle.",
+      "connects": "Passes through the knuckle into the bracket.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "bracket-bolt-2",
+      "name": "Bracket bolt 2",
+      "kind": "bracket-bolt",
+      "material": "Grade 10.9 steel",
+      "does": "Holds the bracket, and through it the whole braking force, to the knuckle.",
+      "connects": "Passes through the knuckle into the bracket.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 13
+    },
+    {
+      "mesh": "p014",
+      "id": "bleed-screw",
+      "name": "Bleed screw",
+      "kind": "bleed-screw",
+      "material": "Zinc-plated steel",
+      "does": "Opened to let trapped air out of the brake fluid.",
+      "connects": "Screwed into the highest point of the caliper bore.",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "order": 14
+    }
+  ]
+}

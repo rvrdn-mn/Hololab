@@ -1,0 +1,257 @@
+{
+  "format": "hololab-model/1",
+  "id": "dc-motor",
+  "name": "DC motor",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.125,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "motor-can",
+      "name": "Motor can",
+      "kind": "motor-can",
+      "material": "Mild steel",
+      "does": "The body of the motor. It also completes the magnetic circuit between the two magnets.",
+      "connects": "Holds the magnets inside; the two end bells close its ends.",
+      "order": 1,
+      "anchor": true,
+      "color": "#b5bac0",
+      "metalness": 1,
+      "roughness": 0.3
+    },
+    {
+      "mesh": "p002",
+      "id": "magnet-1",
+      "name": "Magnet (north)",
+      "kind": "magnet",
+      "material": "Ferrite ceramic",
+      "does": "Provides the fixed magnetic field the armature pushes against.",
+      "connects": "Glued or clipped to the inside of the can, above the armature.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 2
+    },
+    {
+      "mesh": "p003",
+      "id": "magnet-2",
+      "name": "Magnet (south)",
+      "kind": "magnet",
+      "material": "Ferrite ceramic",
+      "does": "The opposite pole of the fixed field.",
+      "connects": "Fixed to the inside of the can, below the armature.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "armature-core",
+      "name": "Armature core",
+      "kind": "armature-core",
+      "material": "Laminated silicon steel",
+      "does": "The spinning iron core. Its slots carry the windings, and its thin laminations cut eddy-current losses.",
+      "connects": "Pressed onto the shaft; turns inside the magnets with a small air gap.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "windings",
+      "name": "Windings",
+      "kind": "windings",
+      "material": "Enamelled copper wire",
+      "does": "Carry the current. Each coil becomes an electromagnet that is pulled round by the fixed field.",
+      "connects": "Wound through the armature slots; each coil ends on a commutator segment.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "commutator",
+      "name": "Commutator",
+      "kind": "commutator",
+      "material": "Copper segments on a phenolic hub",
+      "does": "A rotary switch: it reverses the current in each coil every half turn so the push always goes the same way.",
+      "connects": "Fixed on the shaft behind the armature; the brushes press on it.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "shaft",
+      "name": "Shaft",
+      "kind": "shaft",
+      "material": "Hardened steel",
+      "does": "Carries the armature and delivers the motor’s torque to the load.",
+      "connects": "Runs in the two bearings; the armature and commutator are pressed onto it.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "end-bell-1",
+      "name": "Front end bell",
+      "kind": "end-bell",
+      "material": "Die-cast zinc",
+      "does": "Closes the front of the can and holds the front bearing in line.",
+      "connects": "Crimped to the can; the shaft passes through its bearing.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "bearing-1",
+      "name": "Front bearing",
+      "kind": "bearing",
+      "material": "Sintered bronze, oil-filled",
+      "does": "Supports the output end of the shaft.",
+      "connects": "Pressed into the front end bell.",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "brush-plate",
+      "name": "Brush plate",
+      "kind": "brush-plate",
+      "material": "Glass-filled nylon",
+      "does": "Holds the two brushes in position against the commutator.",
+      "connects": "Clipped inside the rear of the can, around the commutator.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "brush-1",
+      "name": "Brush (positive)",
+      "kind": "brush",
+      "material": "Carbon-graphite",
+      "does": "A sliding contact that feeds current into the spinning commutator. It wears down slowly by design.",
+      "connects": "Slides in the brush plate and is sprung against the commutator.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "brush-2",
+      "name": "Brush (negative)",
+      "kind": "brush",
+      "material": "Carbon-graphite",
+      "does": "A sliding contact that feeds current into the spinning commutator. It wears down slowly by design.",
+      "connects": "Slides in the brush plate and is sprung against the commutator.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "end-bell-2",
+      "name": "Rear end bell",
+      "kind": "end-bell",
+      "material": "Moulded plastic",
+      "does": "Closes the back of the motor and carries the terminals.",
+      "connects": "Pressed into the can behind the brush plate.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 13,
+      "color": "#1d1d1f",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    {
+      "mesh": "p014",
+      "id": "bearing-2",
+      "name": "Rear bearing",
+      "kind": "bearing",
+      "material": "Sintered bronze, oil-filled",
+      "does": "Supports the commutator end of the shaft.",
+      "connects": "Pressed into the rear end bell.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 14
+    },
+    {
+      "mesh": "p015",
+      "id": "through-bolt-1",
+      "name": "Through bolt 1",
+      "kind": "through-bolt",
+      "material": "Zinc-plated steel",
+      "does": "Pulls the two end bells together so the whole motor is clamped as one unit.",
+      "connects": "Runs the length of the can, between the magnets, from the rear bell into the front bell.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 15
+    },
+    {
+      "mesh": "p016",
+      "id": "through-bolt-2",
+      "name": "Through bolt 2",
+      "kind": "through-bolt",
+      "material": "Zinc-plated steel",
+      "does": "Pulls the two end bells together so the whole motor is clamped as one unit.",
+      "connects": "Runs the length of the can, between the magnets, from the rear bell into the front bell.",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "order": 16
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "format": "hololab-model/1",
+  "id": "camera-lens",
+  "name": "Camera lens (50 mm prime)",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.071,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "lens-barrel",
+      "name": "Lens barrel",
+      "kind": "lens-barrel",
+      "material": "Machined aluminium, black anodised",
+      "does": "The fixed body. It keeps every glass element centred on one optical axis to within a few hundredths of a millimetre.",
+      "connects": "Carries the focus ring, the aperture ring and the mount; the two lens cells screw into it.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "ring-1",
+      "name": "Focus ring",
+      "kind": "ring",
+      "material": "Aluminium with a rubber grip",
+      "does": "Turning it screws the front lens cell forward or back, which moves the plane of sharp focus.",
+      "connects": "Turns on the barrel and drives the front cell through a fine helical thread.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 2,
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    {
+      "mesh": "p003",
+      "id": "lens-cell-1",
+      "name": "Front lens cell",
+      "kind": "lens-cell",
+      "material": "Brass, blackened inside",
+      "does": "Holds the front group of elements at exact spacings.",
+      "connects": "Threads into the barrel; the elements drop in from the front.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 3,
+      "color": "#1d1e21",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p004",
+      "id": "glass-element-1",
+      "name": "Element 3 (negative)",
+      "kind": "glass-element",
+      "material": "Dense flint glass, multi-coated",
+      "does": "Spreads the light again just before the diaphragm and cancels much of the colour fringing of the two elements in front.",
+      "connects": "Seated in the front cell, just ahead of the diaphragm.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "glass-element-2",
+      "name": "Element 2 (positive)",
+      "kind": "glass-element",
+      "material": "Crown glass, multi-coated",
+      "does": "Continues bending the light inward.",
+      "connects": "Seated in the front cell behind the front element.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "glass-element-3",
+      "name": "Element 1 (front)",
+      "kind": "glass-element",
+      "material": "Crown glass, multi-coated",
+      "does": "Gathers the light from the scene and starts bending it toward the sensor.",
+      "connects": "Held in the filter ring at the very front of the lens.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "ring-2",
+      "name": "Filter ring",
+      "kind": "ring",
+      "material": "Aluminium",
+      "does": "Retains the front element and gives a thread for filters and the lens cap.",
+      "connects": "Screws onto the front of the front cell.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 7,
+      "color": "#1d1e21",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p008",
+      "id": "cap-1",
+      "name": "Front cap",
+      "kind": "cap",
+      "material": "ABS plastic",
+      "does": "Protects the front element.",
+      "connects": "Clips into the filter thread.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 8,
+      "color": "#151517",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    {
+      "mesh": "p009",
+      "id": "aperture-diaphragm",
+      "name": "Aperture diaphragm",
+      "kind": "aperture-diaphragm",
+      "material": "Blackened spring-steel blades",
+      "does": "Seven blades form an adjustable hole. A smaller hole lets in less light and makes more of the scene sharp.",
+      "connects": "Sits between the front and rear groups; turned by the aperture ring.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "glass-element-4",
+      "name": "Element 4 (negative)",
+      "kind": "glass-element",
+      "material": "Dense flint glass, multi-coated",
+      "does": "The mirror image of element 3. The near-symmetry around the diaphragm cancels distortion.",
+      "connects": "Cemented to element 5 and seated in the rear cell.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "glass-element-5",
+      "name": "Element 5 (positive)",
+      "kind": "glass-element",
+      "material": "Lanthanum crown glass, multi-coated",
+      "does": "Paired with element 4 as a cemented doublet that corrects colour.",
+      "connects": "Cemented to element 4.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "lens-cell-2",
+      "name": "Rear lens cell",
+      "kind": "lens-cell",
+      "material": "Brass, blackened inside",
+      "does": "Holds the rear group of elements.",
+      "connects": "Threads into the back of the barrel.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 12,
+      "color": "#1d1e21",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p013",
+      "id": "ring-3",
+      "name": "Aperture ring",
+      "kind": "ring",
+      "material": "Aluminium with engraved f-stops",
+      "does": "Sets how far the diaphragm closes, with a click at each stop.",
+      "connects": "Turns on the rear of the barrel and moves the diaphragm through a pin.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 13,
+      "color": "#1d1e21",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    {
+      "mesh": "p014",
+      "id": "glass-element-6",
+      "name": "Element 6 (rear)",
+      "kind": "glass-element",
+      "material": "Crown glass, multi-coated",
+      "does": "Brings the light to its final focus on the sensor.",
+      "connects": "Held at the back of the rear cell.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 14
+    },
+    {
+      "mesh": "p015",
+      "id": "lens-mount",
+      "name": "Lens mount",
+      "kind": "lens-mount",
+      "material": "Chrome-plated brass",
+      "does": "The bayonet that locks the lens to the camera at an exact distance from the sensor.",
+      "connects": "Screwed to the back of the barrel; its three tabs twist into the camera body.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 15
+    },
+    {
+      "mesh": "p016",
+      "id": "mount-screw-1",
+      "name": "Mount screw 1",
+      "kind": "mount-screw",
+      "material": "Stainless steel",
+      "does": "Fixes the mount to the barrel.",
+      "connects": "Passes through the mount flange into the barrel.",
+      "axis": [
+        0.316,
+        0.316,
+        -0.894
+      ],
+      "order": 16
+    },
+    {
+      "mesh": "p017",
+      "id": "mount-screw-2",
+      "name": "Mount screw 2",
+      "kind": "mount-screw",
+      "material": "Stainless steel",
+      "does": "Fixes the mount to the barrel.",
+      "connects": "Passes through the mount flange into the barrel.",
+      "axis": [
+        -0.316,
+        0.316,
+        -0.894
+      ],
+      "order": 17
+    },
+    {
+      "mesh": "p018",
+      "id": "mount-screw-3",
+      "name": "Mount screw 3",
+      "kind": "mount-screw",
+      "material": "Stainless steel",
+      "does": "Fixes the mount to the barrel.",
+      "connects": "Passes through the mount flange into the barrel.",
+      "axis": [
+        -0.316,
+        -0.316,
+        -0.894
+      ],
+      "order": 18
+    },
+    {
+      "mesh": "p019",
+      "id": "mount-screw-4",
+      "name": "Mount screw 4",
+      "kind": "mount-screw",
+      "material": "Stainless steel",
+      "does": "Fixes the mount to the barrel.",
+      "connects": "Passes through the mount flange into the barrel.",
+      "axis": [
+        0.316,
+        -0.316,
+        -0.894
+      ],
+      "order": 19
+    },
+    {
+      "mesh": "p020",
+      "id": "cap-2",
+      "name": "Rear cap",
+      "kind": "cap",
+      "material": "ABS plastic",
+      "does": "Protects the rear element and the mount when the lens is off the camera.",
+      "connects": "Twists onto the bayonet.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 20,
+      "color": "#151517",
+      "metalness": 0,
+      "roughness": 0.55
+    }
+  ]
+}

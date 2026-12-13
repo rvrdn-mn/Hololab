@@ -1,0 +1,206 @@
+{
+  "format": "hololab-model/1",
+  "id": "ball-bearing",
+  "name": "Ball bearing",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.047,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "outer-race",
+      "name": "Outer race",
+      "kind": "outer-race",
+      "material": "Hardened chrome steel (52100)",
+      "does": "Holds the balls in a groove and carries the load into the housing.",
+      "connects": "Pressed into the housing bore; the balls roll in its inner groove.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "inner-race",
+      "name": "Inner race",
+      "kind": "inner-race",
+      "material": "Hardened chrome steel (52100)",
+      "does": "Turns with the shaft and gives the balls their inner track.",
+      "connects": "Pressed onto the shaft; the balls roll in its outer groove.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 2
+    },
+    {
+      "mesh": "p003",
+      "id": "cage",
+      "name": "Cage",
+      "kind": "cage",
+      "material": "Pressed steel",
+      "does": "Keeps the balls evenly spaced so they never rub against each other.",
+      "connects": "Rides on the balls between the two races.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "ball-1",
+      "name": "Ball 1",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "ball-2",
+      "name": "Ball 2",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "ball-3",
+      "name": "Ball 3",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "ball-4",
+      "name": "Ball 4",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "ball-5",
+      "name": "Ball 5",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "ball-6",
+      "name": "Ball 6",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "ball-7",
+      "name": "Ball 7",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "ball-8",
+      "name": "Ball 8",
+      "kind": "ball",
+      "material": "Chrome steel, grade 10",
+      "does": "Rolls between the races, turning sliding friction into much smaller rolling friction.",
+      "connects": "Sits in a cage pocket and touches both race grooves.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "shield-1",
+      "name": "Front shield",
+      "kind": "shield",
+      "material": "Stamped steel",
+      "does": "Keeps grease in and dirt out.",
+      "connects": "Snaps into a groove in the outer race and clears the inner race by a hair.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "shield-2",
+      "name": "Rear shield",
+      "kind": "shield",
+      "material": "Stamped steel",
+      "does": "Keeps grease in and dirt out.",
+      "connects": "Snaps into a groove in the outer race and clears the inner race by a hair.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 13
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "format": "hololab-model/1",
+  "id": "planetary-gearbox",
+  "name": "Planetary gearbox",
+  "source": {
+    "origin": "Built in code for Holo Lab (scripts/library)",
+    "author": "Holo Lab",
+    "licence": "Self-made",
+    "credit": "",
+    "publishable": true
+  },
+  "sourceExtent": 0.15,
+  "parts": [
+    {
+      "mesh": "p001",
+      "id": "ring-gear",
+      "name": "Ring gear",
+      "kind": "ring-gear",
+      "material": "Nitrided alloy steel",
+      "does": "The fixed outer gear. The planets walk around its inside teeth, which is what gives the reduction.",
+      "connects": "Clamped between the two housing covers; meshes with all three planet gears.",
+      "order": 1,
+      "anchor": true
+    },
+    {
+      "mesh": "p002",
+      "id": "sun-gear-and-input-shaft",
+      "name": "Sun gear and input shaft",
+      "kind": "sun-gear-and-input-shaft",
+      "material": "Case-hardened steel",
+      "does": "Driven by the motor. It turns the three planets at once, sharing the load between them.",
+      "connects": "Runs in the input bearing and meshes with the planet gears.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 2
+    },
+    {
+      "mesh": "p003",
+      "id": "planet-gear-1",
+      "name": "Planet gear 1",
+      "kind": "planet-gear",
+      "material": "Case-hardened steel",
+      "does": "Rolls between the sun and the ring gear, carrying the carrier round at a third of the input speed.",
+      "connects": "Spins on a planet pin; meshes with the sun gear and the ring gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 3
+    },
+    {
+      "mesh": "p004",
+      "id": "planet-gear-2",
+      "name": "Planet gear 2",
+      "kind": "planet-gear",
+      "material": "Case-hardened steel",
+      "does": "Rolls between the sun and the ring gear, carrying the carrier round at a third of the input speed.",
+      "connects": "Spins on a planet pin; meshes with the sun gear and the ring gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 4
+    },
+    {
+      "mesh": "p005",
+      "id": "planet-gear-3",
+      "name": "Planet gear 3",
+      "kind": "planet-gear",
+      "material": "Case-hardened steel",
+      "does": "Rolls between the sun and the ring gear, carrying the carrier round at a third of the input speed.",
+      "connects": "Spins on a planet pin; meshes with the sun gear and the ring gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 5
+    },
+    {
+      "mesh": "p006",
+      "id": "planet-carrier-and-output-shaft",
+      "name": "Planet carrier and output shaft",
+      "kind": "planet-carrier-and-output-shaft",
+      "material": "Forged steel",
+      "does": "Collects the motion of the three planets and delivers it as slow, strong output rotation.",
+      "connects": "Holds the planet pins; its shaft runs in the output bearing.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 6
+    },
+    {
+      "mesh": "p007",
+      "id": "planet-pin-1",
+      "name": "Planet pin 1",
+      "kind": "planet-pin",
+      "material": "Hardened steel",
+      "does": "The axle a planet gear spins on.",
+      "connects": "Pressed into the carrier; passes through the planet gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 7
+    },
+    {
+      "mesh": "p008",
+      "id": "planet-pin-2",
+      "name": "Planet pin 2",
+      "kind": "planet-pin",
+      "material": "Hardened steel",
+      "does": "The axle a planet gear spins on.",
+      "connects": "Pressed into the carrier; passes through the planet gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 8
+    },
+    {
+      "mesh": "p009",
+      "id": "planet-pin-3",
+      "name": "Planet pin 3",
+      "kind": "planet-pin",
+      "material": "Hardened steel",
+      "does": "The axle a planet gear spins on.",
+      "connects": "Pressed into the carrier; passes through the planet gear.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 9
+    },
+    {
+      "mesh": "p010",
+      "id": "cover-1",
+      "name": "Input cover",
+      "kind": "cover",
+      "material": "Cast aluminium",
+      "does": "Closes the motor side of the gearbox and seats the input bearing.",
+      "connects": "Bolted to the ring gear; the input shaft passes through its bearing.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 10
+    },
+    {
+      "mesh": "p011",
+      "id": "cover-2",
+      "name": "Output cover",
+      "kind": "cover",
+      "material": "Cast aluminium",
+      "does": "Closes the output side and seats the output bearing.",
+      "connects": "Bolted to the ring gear; the output shaft passes through its bearing.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 11
+    },
+    {
+      "mesh": "p012",
+      "id": "bearing-1",
+      "name": "Input bearing",
+      "kind": "bearing",
+      "material": "Chrome steel",
+      "does": "Supports the fast-turning input shaft.",
+      "connects": "Sits in the input cover around the input shaft.",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "order": 12
+    },
+    {
+      "mesh": "p013",
+      "id": "bearing-2",
+      "name": "Output bearing",
+      "kind": "bearing",
+      "material": "Chrome steel",
+      "does": "Supports the output shaft against the side loads of whatever it drives.",
+      "connects": "Sits in the output cover around the output shaft.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 13
+    },
+    {
+      "mesh": "p014",
+      "id": "housing-bolt-1",
+      "name": "Housing bolt 1",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 14
+    },
+    {
+      "mesh": "p015",
+      "id": "housing-bolt-2",
+      "name": "Housing bolt 2",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 15
+    },
+    {
+      "mesh": "p016",
+      "id": "housing-bolt-3",
+      "name": "Housing bolt 3",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 16
+    },
+    {
+      "mesh": "p017",
+      "id": "housing-bolt-4",
+      "name": "Housing bolt 4",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 17
+    },
+    {
+      "mesh": "p018",
+      "id": "housing-bolt-5",
+      "name": "Housing bolt 5",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 18
+    },
+    {
+      "mesh": "p019",
+      "id": "housing-bolt-6",
+      "name": "Housing bolt 6",
+      "kind": "housing-bolt",
+      "material": "Grade 8.8 steel",
+      "does": "Clamps the two covers and the ring gear into one rigid housing.",
+      "connects": "Passes through the output cover and ring gear into the input cover.",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "order": 19
+    }
+  ]
+}
