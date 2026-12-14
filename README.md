@@ -329,10 +329,17 @@ The development log is in [docs/PROGRESS.md](docs/PROGRESS.md).
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/) font (SIL Open Font Licence)
 - [occt-import-js](https://github.com/kovacsv/occt-import-js) (LGPL 2.1, used only by the Model
   Studio to read STEP and IGES files)
+- [Draco](https://github.com/google/draco) decoder (Apache 2.0, used only by the Model Studio)
 - Studio lighting from [Poly Haven](https://polyhaven.com/) (CC0)
 - Every library model is made in code for Holo Lab.
 
 ## Licence
 
-[MIT](LICENSE). In plain words: anyone may use, copy, change, share and even sell Holo Lab, for
-free, as long as they keep the copyright and licence notice with it. It comes with no warranty.
+Copyright (C) 2026 rvrdn-mn
+
+Holo Lab is free software under the [GNU General Public License, version 3](LICENSE) or (at
+your option) any later version.
+
+In plain words: anyone may use, study, copy, change and share Holo Lab, for free. If you share
+it, or a changed version of it, you must share it under the same licence and make its source
+code available too, so it stays free for everyone. It comes with no warranty.

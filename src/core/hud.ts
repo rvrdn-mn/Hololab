@@ -193,7 +193,8 @@ export class Hud {
       `and the camera switches off whenever you leave this tab. Voice commands (Chrome only) use Google's speech service, ` +
       `only while you hold V or have always-listening on.</p>` +
       `<p>Built with three.js (MIT), MediaPipe Hands (Apache 2.0) and JetBrains Mono (OFL). Studio lighting from Poly Haven (CC0). ` +
-      `Library models are made in code for Holo Lab.</p></div>`;
+      `Library models are made in code for Holo Lab.</p>` +
+      `<p>Holo Lab is free software under the GNU GPL 3.0: anyone may use, change and share it, and shared copies must stay free too.</p></div>`;
     this.help.querySelector('.close')?.addEventListener('click', () => this.toggleHelp(false));
 
     root.append(brand, dock, this.readouts, status, voice, this.toastEl, this.alertEl, this.trash, this.pip, this.rec, this.help, this.prompt, this.debug);

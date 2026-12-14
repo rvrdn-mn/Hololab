@@ -1,6 +1,6 @@
 # Holo Lab — PROGRESS
 
-Last updated: 13 Dec 2026 (v1.0.1: rebuilding by bringing the hands together).
+Last updated: 14 Dec 2026 (v1.0.3: licence changed from MIT to GPL 3.0).
 
 ## State in one line
 
@@ -11,6 +11,15 @@ fixes have **not** been tried live yet. A phone, a VR box and a headset are stil
 see "Not verified" below.
 
 ![Holo Lab](screenshot.png)
+
+## Licence changed to GPL 3.0, v1.0.3 (14 Dec)
+
+- `LICENSE` is now the GNU General Public License version 3 (unchanged text from the FSF);
+  `package.json` says `GPL-3.0-or-later`; README and the About panel say so in plain words.
+- Everything bundled was checked to be GPL-compatible: three.js and three-mesh-bvh (MIT),
+  MediaPipe and the Draco decoder (Apache 2.0), occt-import-js (LGPL 2.1), JetBrains Mono
+  (OFL, a font licence that allows bundling), Poly Haven lighting (CC0), library models
+  (made in code for Holo Lab).
 
 ## Rebuild by bringing the hands together, v1.0.1 (13 Dec)
 
